@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Home</title>
+     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="shortcut icon" href="assets/Group.png" type="image/x-icon">
+</head>
+<body class="m-0">
+<header class="flex w-full top-0 bg-blue-50 rounded-lg justify-between px-4 lg:px-8 py-4 fixed">
+    <div class="flex justify-center gap-1 items-center">
+<img src="assets/Group.png" class="w-[50px]">
+<div class="flex flex-col ">
+    <h1 class="font-bold">$<span id="availableamount">45000</span></h1>
+    <p>Available balance</p>
+</div>
+    </div>
+    <div>
+        <button class="bg-gray-300 p-3 rounded-lg" id="logout"><i class="fa-solid fa-right-from-bracket rotate-180"></i>Log Out</button>
+    </div>
+</header>
+<section class="p-4 mt-24">
+    <h2 class="text-2xl font-bold lg:text-center">🔥 Welcome to Payooo!</h2>
+    <p class="lg:text-center text-lg">Enjoy easy and convenient financial services with us. Cashout charge is low and </p>
+</section>
+<section class="w-[95%] lg:w-[70%] grid grid-cols-3 lg:grid-cols-6 gap-4 mx-auto">
+    <div class="flex flex-col justify-center gap-2 items-center border-1 border-gray-500 py-8 rounded-lg hover:bg-blue-100 hover:shadow-md
+               active:scale-95
+               transition duration-200 ease-in-out" id="addmoneycard">
+        <img src="assets/wallet1.png">
+        <p class="text-md font-bold">Add Money</p>
+    </div>
+    <div class="flex flex-col gap-2 justify-center items-center border-1 border-gray-500 py-8 rounded-lg hover:bg-blue-100 hover:shadow-md
+               active:scale-95
+               transition duration-200 ease-in-out" id="cashoutcard">
+        <img src="assets/send1.png">
+        <p class="text-md font-bold">Cashout</p>
+    </div>
+    <div class="flex flex-col gap-2 justify-center items-center border-1 border-gray-500 py-8 rounded-lg
+               hover:bg-blue-100 hover:shadow-md
+               active:scale-95
+               transition duration-200 ease-in-out" id="transfercard">
+        <img src="assets/money1.png">
+        <p class="text-md font-bold">Transfer</p>
+    </div>
+    <div class="flex flex-col gap-2 justify-center items-center border-1 border-gray-500 py-8 rounded-lg hover:bg-blue-100 hover:shadow-md
+               active:scale-95
+               transition duration-200 ease-in-out" id="getbonuscard">
+        <img src="assets/bonus1.png">
+        <p class="text-md font-bold">Get Bonus</p>
+    </div>
+    <div class="flex flex-col gap-2 justify-center items-center border-1 border-gray-500 py-8 rounded-lg hover:bg-blue-100 hover:shadow-md
+               active:scale-95
+               transition duration-200 ease-in-out" id="paymoneycard">
+        <img src="assets/purse1.png">
+        <p class="text-md font-bold">Pay Bill</p>
+    </div>
+    <div class="flex flex-col gap-2 justify-center items-center border-1 border-gray-500 py-8 rounded-lg hover:bg-blue-100 hover:shadow-md
+               active:scale-95
+               transition duration-200 ease-in-out" id="transitioncard">
+        <img src="assets/transaction1.png">
+        <p class="text-md font-bold ">Transactions</p>
+    </div>
+
+</section>
+<section id="transition" class="flex flex-col w-[90%] lg:w-[50%] mx-auto mt-12 gap-4 hidden">
+    <div class="flex justify-between">
+        <p class="font-bold">Latest Payment</p>
+        <p class="text-gray-500">View All</p>
+    </div>
+    <div class="flex flex-col justify-between items-center p-4 gap-2 w-full rounded-2xl " id="trans">
+       
+
+    </div>
+
+</section>
+<section id="addmoney" class="flex flex-col w-[90%] lg:w-[60%] p-4 mx-auto mt-8 gap-4 mb-16 hidden ">
+    <p class="text-xl font-bold">Add Money</p>
+    <div class="flex flex-col gap-2  w-[100%]">
+        <div class="flex flex-col gap-2 w-[100%]">
+        <label class="text-lg font-semibold">Select A Bank</label>
+  <select class="select  rounded-2xl w-[80%] lg:w-[50%] h-[45px]" required>
+    <option disabled selected>Pick a Bank</option>
+    <option>AB Bank</option>
+    <option>United Bank</option>
+    <option>IFIC Bank</option>
+  </select>
+</div>
+  <div class="flex flex-col gap-2">
+  <label class="text-lg font-semibold">Bank Account Number</label>
+  <input type="text" class="rounded-2xl px-2 w-[80%] lg:w-[50%] h-[45px]" id="acnum" placeholder="Enter 11 Digits Account Number">
+</div>
+<div class="flex flex-col gap-2">
+  <label class="text-lg font-semibold">Amount To Add</label>
+  <input type="text" id="amounttoadd" class="rounded-2xl  px-2 w-[80%] lg:w-[50%] h-[45px]" placeholder="Enter Amount To Add">
+  </div>
+  <div class="flex flex-col gap-2">
+  <label class="text-lg font-semibold">PIN Number</label>
+  <input type="text"  class="rounded-2xl  px-2 w-[80%] lg:w-[50%] h-[45px]" id="addpin" placeholder="Enter 4 Digits PIN Number">
+  </div>  
+        
+</div>
+<button id="btnadd" class=" bg-blue-600 w-[60%] lg:w-[45%] text-xl py-1 rounded-lg text-white">Add Money</button>
+
+</section>
+<section id="cashout" class="flex flex-col w-[90%] lg:w-[60%] p-4 mx-auto mt-8 gap-4 mb-16 hidden ">
+    <p class="text-xl font-bold">Cashout</p>
+  <div class="flex flex-col gap-2">
+  <label class="text-lg font-semibold">Agent Number</label>
+  <input type="text" class="rounded-2xl px-2 w-[80%] lg:w-[50%] h-[45px]" id="agnum" placeholder="Enter 11 Digits Agent Number">
+</div>
+<div class="flex flex-col gap-2">
+  <label class="text-lg font-semibold">Amount</label>
+  <input type="text" id="amounttoout" class="rounded-2xl  px-2 w-[80%] lg:w-[50%] h-[45px]" placeholder="Enter Amount To Withdraw">
+  </div>
+  <div class="flex flex-col gap-2">
+  <label class="text-lg font-semibold">PIN Number</label>
+  <input type="text"  class="rounded-2xl  px-2 w-[80%] lg:w-[50%] h-[45px]" id="outpin" placeholder="Enter 4 Digits PIN Number">
+  </div>  
+        
+</div>
+<button id="btnwithdraw" class=" bg-blue-600 w-[60%] lg:w-[45%] text-xl py-1 rounded-lg text-white">Withdraw</button>
+
+</section>
+
+
+<section id="transfer" class="flex flex-col w-[90%] lg:w-[60%] p-4 mx-auto mt-8 gap-4 mb-16 hidden ">
+    <p class="text-xl font-bold">Transfer Money</p>
+  <div class="flex flex-col gap-2">
+  <label class="text-lg font-semibold">User Account Number</label>
+  <input type="text" class="rounded-2xl px-2 w-[80%] lg:w-[50%] h-[45px]" id="usernum" placeholder="Enter 11 Digits Agent Number">
+</div>
+<div class="flex flex-col gap-2">
+  <label class="text-lg font-semibold">Amount</label>
+  <input type="text" id="amounttotransfer" class="rounded-2xl  px-2 w-[80%] lg:w-[50%] h-[45px]" placeholder="Enter Amount To Withdraw">
+  </div>
+  <div class="flex flex-col gap-2">
+  <label class="text-lg font-semibold">PIN Number</label>
+  <input type="text"  class="rounded-2xl  px-2 w-[80%] lg:w-[50%] h-[45px]" id="transferpin" placeholder="Enter 4 Digits PIN Number">
+  </div>  
+        
+</div>
+<button id="btntransfer" class=" bg-blue-600 w-[60%] lg:w-[45%] text-xl py-1 rounded-lg text-white">Transfer</button>
+
+</section>
+
+
+
+<section id="paymoney" class="flex flex-col w-[90%] lg:w-[60%] p-4 mx-auto mt-8 gap-4 mb-16 hidden">
+    <p class="text-xl font-bold">Pay Bill</p>
+    <div class="flex flex-col gap-2  w-[100%]">
+        <div class="flex flex-col gap-2 w-[100%]">
+        <label class="text-lg font-semibold">Select To Pay</label>
+  <select class="select rounded-2xl w-[80%] lg:w-[50%] h-[45px]" required>
+    <option disabled selected>Pick To Pay</option>
+    <option>Electricity Bill</option>
+    <option>Gas Bill</option>
+    <option>Water Bill</option>
+  </select>
+</div>
+  <div class="flex flex-col gap-2">
+  <label class="text-lg font-semibold">Biller Account Number</label>
+  <input type="text" class="rounded-2xl px-2 w-[80%] lg:w-[50%] h-[45px]" id="billernum" placeholder="Enter Biller Account Number">
+</div>
+<div class="flex flex-col gap-2">
+  <label class="text-lg font-semibold">Amount To Pay</label>
+  <input type="text" id="amounttopay" class="rounded-2xl  px-2 w-[80%] lg:w-[50%] h-[45px]" placeholder="Enter Amount To Pay">
+  </div>
+  <div class="flex flex-col gap-2">
+  <label class="text-lg font-semibold">PIN Number</label>
+  <input type="text"  class="rounded-2xl  px-2 w-[80%] lg:w-[50%] h-[45px]" id="paypin" placeholder="Enter 4 Digits PIN Number">
+  </div>  
+        
+</div>
+<button id="btnpay" class=" bg-blue-600 w-[60%] lg:w-[45%] text-xl py-1 rounded-lg text-white">Pay Now</button>
+
+</section>
+
+<section id="getbonus" class="flex flex-col w-[90%] lg:w-[60%] p-4 mx-auto mt-8 gap-4 mb-16 hidden">
+    <p class="text-xl font-bold">Get Bonus</p>
+    <div class="flex flex-col gap-2  w-[100%]">
+  
+  <div class="flex flex-col gap-2">
+  <label class="text-lg font-semibold">Enter Bonus Coupon</label>
+  <input type="text" class="rounded-2xl px-2 w-[80%] lg:w-[50%] h-[45px]" id="bonusnum" placeholder="Enter 4 Bonus Coupon Number">
+</div>
+    
+</div>
+<button id="btnbonus" class=" bg-blue-600 w-[60%] lg:w-[45%] text-xl py-1 rounded-lg text-white">Get Bonus</button>
+
+</section>
+<script src="home.js"></script>
+</body>
+</html>
+
+ 
